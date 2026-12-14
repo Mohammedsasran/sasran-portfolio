@@ -4,7 +4,7 @@ export default {
   role: "Full Stack Developer",
   photo: "/images/me.jpg",
   bio: "Full Stack Developer specializing in React, Next.js, Node.js, and MongoDB. Hands-on experience from a 6-month internship covering end-to-end development, from interactive frontend components to robust backend APIs.",
-  contact: { email: "SASRANMOHMMED8@gmail.com", phone: "+974 6693 0994", location: "Al Murra, Doha, Qatar", github: "https://github.com/MOHAMMEDSASRAN", linkedin: "https://linkedin.com/in/MOHAMMEDSASRAN" },
+  contact: { email: "sasranmohammed8@gmail.com", phone: "+974 6693 0994", location: "Al Murra, Doha, Qatar", github: "https://github.com/MOHAMMEDSASRAN", linkedin: "https://linkedin.com/in/MOHAMMEDSASRAN" },
   experience: [
     { title: "Intern, Frontend Developer", org: "Focaldive Software Company, Puttalam", period: "Sep 2025 – Feb 2026", points: ["Completed a 6-month internship on frontend development across multiple web projects.", "Built reusable, responsive UI with Next.js and Tailwind CSS.", "Implemented interactive features; tested APIs with Postman.", "Supported backend tasks using MongoDB and Express.js."] },
     { title: "Web Developer & Designer", org: "Imara Software Solutions (Pvt) Ltd", period: "Jun 2024 – Dec 2024", points: ["Developed web applications, including a Library Management System (LMS).", "Collaborated with teams on user-friendly, functional systems."] }

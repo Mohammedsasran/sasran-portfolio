@@ -7,7 +7,7 @@ const Portfolio = mongoose.model("Portfolio", new mongoose.Schema({}, { strict: 
 const Message = mongoose.model("Message", new mongoose.Schema({ name: String, email: String, text: String }, { timestamps: true }));
 
 const app = express();
-app.use(cors(), express.json());
+app.use(cors(), express.json());  
 
 app.get("/api/portfolio", async (_req, res) => {
   const doc = await Portfolio.findOne().lean();

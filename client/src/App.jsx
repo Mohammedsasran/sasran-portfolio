@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -14,6 +13,9 @@ export default function App() {
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
 
+  // Theme state
+  const [theme, setTheme] = useState("dark");
+
   useEffect(() => {
     fetch("/api/portfolio")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -23,13 +25,21 @@ export default function App() {
       );
   }, []);
 
-  if (err) return <main className="min-h-screen bg-black p-10 text-white">{err}</main>;
+  if (err)
+    return <main className="min-h-screen bg-black p-10 text-white">{err}</main>;
 
-  if (!d) return <main className="min-h-screen bg-black p-10 text-white">Loading...</main>;
+  if (!d)
+    return <main className="min-h-screen bg-black p-10 text-white">Loading...</main>;
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navbar />
+    <div
+      className={`min-h-screen transition-colors duration-300 ${
+        theme === "dark"
+          ? "bg-black text-white"
+          : "bg-white text-neutral-900"
+      }`}
+    >
+      <Navbar theme={theme} setTheme={setTheme} />
 
       <main id="home" className="min-h-screen">
         <Hero data={d} />

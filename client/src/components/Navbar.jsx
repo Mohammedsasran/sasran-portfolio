@@ -1,5 +1,6 @@
 
 import { motion } from "framer-motion";
+import { Sun, Moon } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -11,18 +12,29 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ theme, setTheme }) {
+  const isDark = theme === "dark";
+
   return (
     <motion.nav
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-xl"
+      className={`fixed top-0 left-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-300 ${
+        isDark
+          ? "border-white/10 bg-black/80"
+          : "border-black/10 bg-white/80"
+      }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-        <a href="#home" className="text-2xl font-bold text-white">
-          SASRAN<span className="text-lime-400">.</span>
+        <a
+          href="#home"
+          className={`text-2xl font-bold ${
+            isDark ? "text-white" : "text-neutral-900"
+          }`}
+        >
+          SASRAN<span className={isDark ? "text-lime-400" : "text-[#FF4D0D]"}>.</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -30,20 +42,44 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm text-gray-300 transition hover:text-lime-400"
+              className={`text-sm transition ${
+                isDark
+                  ? "text-gray-300 hover:text-lime-400"
+                  : "text-neutral-600 hover:text-[#FF4D0D]"
+              }`}
             >
               {link.name}
             </a>
           ))}
         </div>
 
-        <a
-          href="#contact"
-          className="rounded-full bg-lime-400 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-lime-300"
-        >
-          Let's Talk ↗
-        </a>
+        <div className="flex items-center gap-3">
 
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            className={`rounded-full border p-2.5 transition ${
+              isDark
+                ? "border-white/20 text-lime-400 hover:bg-white/10"
+                : "border-black/10 text-[#FF4D0D] hover:bg-black/5"
+            }`}
+          >
+            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+
+          <a
+            href="#contact"
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+              isDark
+                ? "bg-lime-400 text-black hover:bg-lime-300"
+                : "bg-[#FF4D0D] text-white hover:bg-[#e6440b]"
+            }`}
+          >
+            Let's Talk ↗
+          </a>
+
+        </div>
       </div>
     </motion.nav>
   );
