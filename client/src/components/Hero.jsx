@@ -5,10 +5,10 @@ export default function Hero({ data }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-black px-6 pt-28"
+      className="theme-bg relative flex min-h-screen items-center overflow-hidden px-6 pt-28 transition-colors duration-300"
     >
       {/* Background glow */}
-      <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400/10 blur-[120px]" />
+      <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/10 blur-[120px]" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 md:grid-cols-2">
 
@@ -18,7 +18,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-lime-400"
+            className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] theme-accent"
           >
             Welcome to my portfolio
           </motion.p>
@@ -27,10 +27,10 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl"
+            className="text-5xl font-extrabold leading-tight tracking-tight theme-text sm:text-6xl lg:text-7xl"
           >
             Hi, I'm
-            <span className="mt-2 block text-lime-400">
+            <span className="mt-2 block theme-accent">
               {data.name}
             </span>
           </motion.h1>
@@ -39,7 +39,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-6 text-2xl font-semibold text-gray-300"
+            className="mt-6 text-2xl font-semibold theme-muted"
           >
             {data.role}
           </motion.h2>
@@ -48,7 +48,7 @@ export default function Hero({ data }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="mt-6 max-w-xl text-base leading-8 text-gray-400"
+            className="mt-6 max-w-xl text-base leading-8 theme-muted"
           >
             {data.bio}
           </motion.p>
@@ -61,14 +61,14 @@ export default function Hero({ data }) {
           >
             <a
               href="#projects"
-              className="rounded-full bg-lime-400 px-7 py-3 font-semibold text-black transition hover:bg-lime-300"
+              className="theme-button rounded-full px-7 py-3 font-semibold hover:opacity-80"
             >
               View My Work ↗
             </a>
 
             <a
               href="#contact"
-              className="rounded-full border border-white/20 px-7 py-3 font-semibold text-white transition hover:border-lime-400 hover:text-lime-400"
+              className="rounded-full border border-[var(--border-color)] px-7 py-3 font-semibold theme-text transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               Contact Me
             </a>
@@ -83,12 +83,12 @@ export default function Hero({ data }) {
           className="flex justify-center"
         >
           <div className="relative">
-            <div className="absolute -inset-4 rounded-full bg-lime-400/20 blur-2xl" />
+            <div className="absolute -inset-4 rounded-full bg-[var(--accent)]/20 blur-2xl" />
 
             <img
               src={data.photo}
               alt={data.name}
-              className="relative h-72 w-72 rounded-full border-2 border-lime-400/50 object-cover sm:h-96 sm:w-96"
+              className="relative h-72 w-72 rounded-full border-2 border-[var(--accent)]/50 object-cover sm:h-96 sm:w-96"
             />
           </div>
         </motion.div>

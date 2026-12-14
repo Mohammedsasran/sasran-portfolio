@@ -1,7 +1,8 @@
+
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 
 export default function Contact({ contact = {} }) {
   const [form, setForm] = useState({
@@ -57,8 +58,12 @@ export default function Contact({ contact = {} }) {
   };
 
   return (
-    <section id="contact" className="bg-black px-6 py-28">
+    <section
+      id="contact"
+      className="theme-bg px-6 py-28 transition-colors duration-300"
+    >
       <div className="mx-auto max-w-7xl">
+
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -67,20 +72,21 @@ export default function Contact({ contact = {} }) {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-lime-400">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] theme-accent">
             Get In Touch
           </p>
 
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
-            Let's Work <span className="text-lime-400">Together.</span>
+          <h2 className="text-4xl font-bold theme-text sm:text-5xl">
+            Let's Work <span className="theme-accent">Together.</span>
           </h2>
 
-          <p className="mt-5 max-w-xl text-gray-400">
+          <p className="mt-5 max-w-xl theme-muted">
             Have a project or opportunity in mind? Feel free to contact me.
           </p>
         </motion.div>
 
         <div className="grid gap-12 lg:grid-cols-2">
+
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -88,36 +94,38 @@ export default function Contact({ contact = {} }) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="mb-8 text-2xl font-bold text-white">
+            <h3 className="mb-8 text-2xl font-bold theme-text">
               Contact Information
             </h3>
 
             <div className="space-y-6">
               <a
                 href={`mailto:${contact.email}`}
-                className="flex items-center gap-4 text-gray-300 transition hover:text-lime-400"
+                className="flex items-center gap-4 theme-muted transition hover:text-[var(--accent)]"
               >
-                <Mail className="text-lime-400" size={23} />
+                <Mail className="theme-accent" size={23} />
                 <span>{contact.email}</span>
               </a>
 
               <a
                 href={`tel:${contact.phone}`}
-                className="flex items-center gap-4 text-gray-300 transition hover:text-lime-400"
+                className="flex items-center gap-4 theme-muted transition hover:text-[var(--accent)]"
               >
-                <Phone className="text-lime-400" size={23} />
+                <Phone className="theme-accent" size={23} />
                 <span>{contact.phone}</span>
               </a>
 
-              <div className="flex items-center gap-4 text-gray-300">
-                <MapPin className="text-lime-400" size={23} />
+              <div className="flex items-center gap-4 theme-muted">
+                <MapPin className="theme-accent" size={23} />
                 <span>{contact.location}</span>
               </div>
             </div>
 
             {/* Social Links */}
             <div className="mt-12">
-              <h4 className="mb-5 font-semibold text-white">Follow Me</h4>
+              <h4 className="mb-5 font-semibold theme-text">
+                Follow Me
+              </h4>
 
               <div className="flex gap-4">
                 {contact.github && (
@@ -126,7 +134,7 @@ export default function Contact({ contact = {} }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-gray-300 transition hover:border-lime-400 hover:bg-lime-400 hover:text-black"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-color)] theme-muted transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black"
                   >
                     <FaGithub size={22} />
                   </a>
@@ -138,7 +146,7 @@ export default function Contact({ contact = {} }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-gray-300 transition hover:border-lime-400 hover:bg-lime-400 hover:text-black"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-color)] theme-muted transition hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-black"
                   >
                     <FaLinkedin size={22} />
                   </a>
@@ -154,16 +162,16 @@ export default function Contact({ contact = {} }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-2xl border border-white/10 bg-zinc-900/70 p-6 sm:p-8"
+            className="theme-card rounded-2xl p-6 sm:p-8"
           >
-            <h3 className="mb-7 text-2xl font-bold text-white">
+            <h3 className="mb-7 text-2xl font-bold theme-text">
               Send Me a Message
             </h3>
 
             <div className="space-y-5">
               {["name", "email", "subject"].map((field) => (
                 <div key={field}>
-                  <label className="mb-2 block text-sm capitalize text-gray-400">
+                  <label className="mb-2 block text-sm capitalize theme-muted">
                     {field}
                   </label>
 
@@ -173,14 +181,14 @@ export default function Contact({ contact = {} }) {
                     value={form[field]}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none transition focus:border-lime-400"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 theme-text outline-none transition focus:border-[var(--accent)]"
                     placeholder={`Enter your ${field}`}
                   />
                 </div>
               ))}
 
               <div>
-                <label className="mb-2 block text-sm text-gray-400">
+                <label className="mb-2 block text-sm theme-muted">
                   Message
                 </label>
 
@@ -190,7 +198,7 @@ export default function Contact({ contact = {} }) {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full resize-none rounded-xl border border-white/10 bg-black px-4 py-3 text-white outline-none transition focus:border-lime-400"
+                  className="w-full resize-none rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 theme-text outline-none transition focus:border-[var(--accent)]"
                   placeholder="Write your message..."
                 />
               </div>
@@ -199,7 +207,7 @@ export default function Contact({ contact = {} }) {
             <button
               type="submit"
               disabled={loading}
-              className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-lime-400 px-6 py-4 font-bold text-black transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl theme-button px-6 py-4 font-bold transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Sending..." : "Send Message"}
               <Send size={18} />
@@ -209,7 +217,7 @@ export default function Contact({ contact = {} }) {
               <p
                 role="status"
                 aria-live="polite"
-                className="mt-4 text-sm text-lime-400"
+                className="mt-4 text-sm theme-accent"
               >
                 {status}
               </p>

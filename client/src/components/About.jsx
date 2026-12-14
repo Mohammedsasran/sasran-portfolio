@@ -1,10 +1,11 @@
+
 import { motion } from "framer-motion";
 
 export default function About({ data }) {
   return (
     <section
       id="about"
-      className="bg-[#0a0a0a] px-6 py-28"
+      className="theme-bg px-6 py-28 transition-colors duration-300"
     >
       <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-2">
 
@@ -15,15 +16,15 @@ export default function About({ data }) {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-lime-400">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] theme-accent">
             Get to know me
           </p>
 
-          <h2 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
-            About <span className="text-lime-400">Me.</span>
+          <h2 className="text-4xl font-bold leading-tight theme-text sm:text-5xl">
+            About <span className="theme-accent">Me.</span>
           </h2>
 
-          <p className="mt-8 text-lg leading-8 text-gray-400">
+          <p className="mt-8 text-lg leading-8 theme-muted">
             {data.bio}
           </p>
         </motion.div>
@@ -36,41 +37,24 @@ export default function About({ data }) {
           transition={{ duration: 0.7 }}
           className="grid grid-cols-2 gap-5"
         >
-          <div className="rounded-2xl border border-white/10 bg-white/3 p-7">
-            <h3 className="text-4xl font-bold text-lime-400">
-              React
-            </h3>
-            <p className="mt-3 text-gray-400">
-              Frontend Development
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/3 p-7">
-            <h3 className="text-4xl font-bold text-lime-400">
-              Node.js
-            </h3>
-            <p className="mt-3 text-gray-400">
-              Backend Development
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/3 p-7">
-            <h3 className="text-4xl font-bold text-lime-400">
-              MongoDB
-            </h3>
-            <p className="mt-3 text-gray-400">
-              Database
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/3 p-7">
-            <h3 className="text-4xl font-bold text-lime-400">
-              UI / UX
-            </h3>
-            <p className="mt-3 text-gray-400">
-              Web Design
-            </p>
-          </div>
+          {[
+            { title: "React", description: "Frontend Development" },
+            { title: "Node.js", description: "Backend Development" },
+            { title: "MongoDB", description: "Database" },
+            { title: "UI / UX", description: "Web Design" },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="theme-card rounded-2xl p-7 transition-colors duration-300"
+            >
+              <h3 className="text-4xl font-bold theme-accent">
+                {item.title}
+              </h3>
+              <p className="mt-3 theme-muted">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </motion.div>
 
       </div>
