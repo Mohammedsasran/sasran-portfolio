@@ -1,14 +1,7 @@
-
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  ArrowUpRight,
-} from "lucide-react";
+import { Mail, Phone, MapPin, Send, ArrowUpRight } from "lucide-react";
 
 export default function Contact({ contact = {} }) {
   const [form, setForm] = useState({
@@ -36,7 +29,11 @@ export default function Contact({ contact = {} }) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          text: form.message,
+        }),
       });
 
       const result = await response.json();
@@ -62,7 +59,6 @@ export default function Contact({ contact = {} }) {
   return (
     <section id="contact" className="bg-black px-6 py-28">
       <div className="mx-auto max-w-7xl">
-
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -85,7 +81,6 @@ export default function Contact({ contact = {} }) {
         </motion.div>
 
         <div className="grid gap-12 lg:grid-cols-2">
-
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -122,22 +117,20 @@ export default function Contact({ contact = {} }) {
 
             {/* Social Links */}
             <div className="mt-12">
-              <h4 className="mb-5 font-semibold text-white">
-                Follow Me
-              </h4>
+              <h4 className="mb-5 font-semibold text-white">Follow Me</h4>
 
               <div className="flex gap-4">
-                 {contact.github && (
-    <a
-      href={contact.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="GitHub"
-      className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-gray-300 transition hover:border-lime-400 hover:bg-lime-400 hover:text-black"
-    >
-      <FaGithub size={22} />
-    </a>
-  )}
+                {contact.github && (
+                  <a
+                    href={contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-gray-300 transition hover:border-lime-400 hover:bg-lime-400 hover:text-black"
+                  >
+                    <FaGithub size={22} />
+                  </a>
+                )}
 
                 {contact.linkedin && (
                   <a
@@ -223,7 +216,6 @@ export default function Contact({ contact = {} }) {
             )}
           </motion.form>
         </div>
-
       </div>
     </section>
   );
