@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -12,7 +13,8 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ theme, setTheme }) {
+export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
@@ -57,7 +59,7 @@ export default function Navbar({ theme, setTheme }) {
 
           {/* Theme Toggle */}
           <button
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+            onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
             className={`rounded-full border p-2.5 transition ${
               isDark

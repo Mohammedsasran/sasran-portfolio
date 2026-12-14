@@ -9,12 +9,14 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 
+import { useTheme } from "./context/ThemeContext";
+
 export default function App() {
   const [d, setD] = useState(null);
   const [err, setErr] = useState("");
 
   // Theme state
-  const [theme, setTheme] = useState("dark");
+  const { theme } = useTheme();
 
   useEffect(() => {
     fetch("/api/portfolio")
@@ -33,13 +35,9 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
-        theme === "dark"
-          ? "bg-black text-white"
-          : "bg-white text-neutral-900"
-      }`}
+      className="theme-bg min-h-screen transition-colors duration-300"
     >
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar />
 
       <main id="home" className="min-h-screen">
         <Hero data={d} />
