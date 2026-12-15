@@ -198,7 +198,7 @@ export default function Contact({ contact = {} }) {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full resize-none rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 theme-text outline-none transition focus:border-[var(--accent)]"
+                  className="w-full resize-none rounded-xl border border-(--border-color)] bg-[var(--bg-primary)] px-4 py-3 theme-text outline-none transition focus:border-[var(--accent)]"
                   placeholder="Write your message..."
                 />
               </div>

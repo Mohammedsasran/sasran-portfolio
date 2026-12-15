@@ -41,13 +41,13 @@ export default function Education({ education = [] }) {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.12 }}
               whileHover={{ y: -8 }}
-              className="theme-card group rounded-2xl p-7 transition-all duration-300 hover:border-[var(--accent)]/50"
+              className="theme-card group rounded-2xl p-7 transition-all duration-300 hover:border-(--accent)/50"
             >
               {/* Icon */}
-              <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/10 transition-colors group-hover:bg-[var(--accent)]">
+              <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl border border-(--accent)/20 bg-(--accent)/10 transition-colors group-hover:bg-(--accent)">
                 <GraduationCap
                   size={30}
-                  className="theme-accent transition-colors group-hover:text-black"
+                  className="text-(--accent) transition-colors group-hover:text-black"
                 />
               </div>
 
@@ -67,7 +67,7 @@ export default function Education({ education = [] }) {
               </div>
 
               {/* Bottom Line */}
-              <div className="mt-7 h-1 w-10 rounded-full bg-[var(--accent)]/40 transition-all duration-300 group-hover:w-full group-hover:bg-[var(--accent)]" />
+              <div className="mt-7 h-1 w-10 rounded-full bg---accent)/40 transition-all duration-300 group-hover:w-full group-hover:bg-(--accent)" />
             </motion.div>
           ))}
         </div>

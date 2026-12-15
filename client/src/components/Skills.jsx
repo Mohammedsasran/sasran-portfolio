@@ -83,7 +83,7 @@ export default function Skills({ skills = [] }) {
                   {Icon && (
                     <Icon
                       size={32}
-                      className="text-[var(--accent)] transition-colors group-hover:text-black"
+                      className="text-(--accent) transition-colors group-hover:text-black"
                     />
                   )}
                 </div>

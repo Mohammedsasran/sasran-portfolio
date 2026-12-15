@@ -15,8 +15,8 @@
 }
 
 [data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
+  --bg-primary: #c7c7c6;
+  --bg-secondary: #f5f5f5be;
   --text-primary: #171717;
   --text-secondary: #525252;
   --accent: #FF4D0D;

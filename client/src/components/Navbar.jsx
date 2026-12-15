@@ -22,10 +22,10 @@ export default function Navbar() {
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-300 ${
+      className={`fixed top-3 left-30 z-50 w-4/5 rounded-4xl border-b  backdrop-blur-sm   transition-colors duration-300 ${
         isDark
-          ? "border-white/10 bg-black/80"
-          : "border-black/10 bg-white/80"
+          ? "border-white/25 bg-black/50"
+          : "border-black/30 bg-white/40"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
@@ -36,18 +36,18 @@ export default function Navbar() {
             isDark ? "text-white" : "text-neutral-900"
           }`}
         >
-          SASRAN<span className={isDark ? "text-lime-400" : "text-[#FF4D0D]"}>.</span>
+          M<span className={isDark ? "text-lime-400" : "text-[#FF4D0D]"}>.</span>SASRAN
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className={`text-sm transition ${
+              className={`text-sm transition  ${
                 isDark
-                  ? "text-gray-300 hover:text-lime-400"
-                  : "text-neutral-600 hover:text-[#FF4D0D]"
+                  ? "text-gray-200 hover:bg-lime-400 p-2 rounded-full hover:text-black"
+                  : "text-neutral-600 hover:text-[#FF4D0D] p-2 rounded-full hover:bg-[#FF4D0D]/10"
               }`}
             >
               {link.name}
